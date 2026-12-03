@@ -4,7 +4,7 @@ Agent skills for writing Python, packaged as a Nix flake.
 
 Each skill is a self-contained directory under [`skills/`](skills/) with a
 `SKILL.md` that an agent loads on demand. Skills are built by
-[`agent-skill-flake`](https://github.com/nhooey/agent-skill-flake).
+[`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix).
 
 ## Skills
 
