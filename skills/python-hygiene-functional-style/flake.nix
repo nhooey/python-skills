@@ -15,6 +15,11 @@
       inherit nixpkgs;
       source = import ../../source.nix;
       skillName = "python-hygiene-functional-style";
+      description = "Write Python in pure functional style, at the library tier the user chooses (standard library, toolz, or pyrsistent)";
       src = ./.;
+      extraDirs = [
+        "harness"
+        "model-tiers"
+      ];
     };
 }
