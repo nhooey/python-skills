@@ -130,7 +130,6 @@
                 {bold}{14}🚀 Entering python-skills dev shell{reset}
                 Run {bold}menu{reset} to list available commands.
               '';
-              startup.skills-nudge.text = builtins.readFile ./nix/skills-nudge.sh;
             };
             commands = [
               # ci
