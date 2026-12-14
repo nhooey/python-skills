@@ -32,8 +32,8 @@ command_lines() {
 # WANT on stdout. Its stderr is shown only when the case fails.
 expect_output() {
   local name=$1 want=$2 line=$3 out status=0
-  line=${line//"\${CLAUDE_SKILL_DIR}"/"$4"}
-  line=${line//"\${CLAUDE_PROJECT_DIR}"/"$5"}
+  line=${line//'${CLAUDE_SKILL_DIR}'/"$4"}
+  line=${line//'${CLAUDE_PROJECT_DIR}'/"$5"}
   out=$(bash -c "$line" 2>"$work/stderr") || status=$?
   if ((status != 0)) || [[ $out != "$want" ]]; then
     echo "FAIL $name: exit $status, expected 0 and:"
@@ -52,7 +52,7 @@ for skill_dir in "$skills_dir"/*/; do
   else
     file="$skill_dir/SKILL.md"
   fi
-  [[ -f "$file" ]] || continue
+  [[ -f $file ]] || continue
   grep -qxF '## Your preferences' "$file" || continue
   found=$((found + 1))
 
